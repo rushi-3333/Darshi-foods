@@ -129,3 +129,6 @@ Darshi Foods/
 - Bootstrap, jQuery, Owl Carousel, Isotope, Nice Select: see their respective licenses.
 
 © Darshi Foods. All Rights Reserved.
+=======
+# Darshi-foods
+>>>>>>> c3204b8d69822d0d2b544fe49374260dd08de5ec
