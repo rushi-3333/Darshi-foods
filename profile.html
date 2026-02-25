@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>Profile - Darshi Foods</title>
+  <link rel="stylesheet" href="css/bootstrap.css" />
+  <link href="css/font-awesome.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/responsive.css" rel="stylesheet" />
+  <style>
+    .profile-card { background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); padding: 28px; margin-bottom: 24px; }
+    .profile-card h4 { margin-bottom: 16px; color: #0c0c0c; }
+    .profile-row { padding: 8px 0; border-bottom: 1px solid #eee; }
+    .profile-cart-summary { margin-top: 20px; }
+    .profile-cart-summary .cart-preview { max-height: 200px; overflow-y: auto; }
+  </style>
+</head>
+<body class="sub_page">
+  <div class="hero_area">
+    <div class="bg-box"><img src="images/hero-bg.jpg" alt="Darshi Foods"></div>
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="index.html"><span>Darshi Foods</span></a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-label="Toggle navigation"><span class=""></span></button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mx-auto">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+              <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+              <li class="nav-item"><a class="nav-link" href="book.html">Book Table</a></li>
+              <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+            <div class="user_option">
+              <a href="profile.html" class="user_link" aria-label="Profile"><i class="fa fa-user" aria-hidden="true"></i></a>
+              <a class="cart_link" href="cart.html" aria-label="Cart"><span class="cart_count" style="display:none;">0</span>
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 456.029 456.029" style="enable-background:new 0 0 456.029 456.029;" xml:space="preserve"><g><g><path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248 c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z"/></g></g><g><g><path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48 C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064 c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4 C457.728,97.71,450.56,86.958,439.296,84.91z"/></g></g><g><g><path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296 c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z"/></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></svg></a>
+              <div class="nav_search-wrap">
+                <input type="text" id="navSearchInput" class="form-control" placeholder="Search menu..." aria-label="Search" />
+                <button class="btn my-2 my-sm-0 nav_search-btn" type="button" aria-label="Toggle search"><i class="fa fa-search"></i></button>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <section class="layout_padding">
+    <div class="container">
+      <div class="heading_container heading_center mb-4">
+        <h2>Profile</h2>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="profile-card">
+            <h4><i class="fa fa-user"></i> Your information</h4>
+            <div class="profile-row"><strong>Name</strong><br>Guest</div>
+            <div class="profile-row"><strong>Email</strong><br>—</div>
+            <div class="profile-row"><strong>Phone</strong><br>944-1252-131</div>
+            <p class="mt-3 text-muted small">Visit us or book a table to enjoy Darshi Foods.</p>
+            <a href="book.html" class="btn btn-warning mt-2">Book a table</a>
+            <a href="contact.html" class="btn btn-outline-secondary mt-2 ml-2">Contact us</a>
+            <a href="order-history.html" class="btn btn-outline-secondary mt-2 ml-2">Order history</a>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="profile-card profile-cart-summary">
+            <h4><i class="fa fa-shopping-cart"></i> Your cart</h4>
+            <div id="profileCartPreview"></div>
+            <a href="cart.html" id="profileCartLink" class="btn btn-warning mt-3" style="display:none;">View cart & place order</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer_section">
+    <div class="container">
+      <p>&copy; <span id="displayYear"></span> Darshi Foods. All Rights Reserved. &nbsp;|&nbsp; <a href="order-history.html" class="text-warning">My orders</a></p>
+    </div>
+  </footer>
+
+  <script src="js/jquery-3.4.1.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    (function () {
+      var y = document.getElementById('displayYear'); if (y) y.innerHTML = new Date().getFullYear();
+      if (typeof DarshiCart === 'undefined') return;
+      DarshiCart.updateCartCount();
+      var cart = DarshiCart.getCart();
+      var el = document.getElementById('profileCartPreview');
+      var link = document.getElementById('profileCartLink');
+      if (cart.length === 0) {
+        if (el) el.innerHTML = '<p class="text-muted">Your cart is empty. <a href="menu.html">Add items from the menu</a>.</p>';
+        if (link) link.style.display = 'none';
+      } else {
+        var html = '<div class="cart-preview"><ul class="list-unstyled mb-0">';
+        cart.forEach(function (i) { html += '<li>' + i.name + ' &times; ' + i.quantity + ' — ₹' + (i.price * i.quantity) + '</li>'; });
+        html += '</ul><p class="mb-0"><strong>Total: ₹' + DarshiCart.getTotal().toFixed(0) + '</strong> (incl. GST)</p></div>';
+        if (el) el.innerHTML = html;
+        if (link) link.style.display = 'inline-block';
+      }
+    })();
+  </script>
+  <script src="js/custom.js"></script>
+</body>
+</html>

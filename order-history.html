@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>Order History - Darshi Foods</title>
+  <link rel="stylesheet" href="css/bootstrap.css" />
+  <link href="css/font-awesome.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/responsive.css" rel="stylesheet" />
+  <style>
+    .history-card { background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); padding: 24px; margin-bottom: 16px; }
+    .history-card h4 { margin-bottom: 16px; color: #0c0c0c; }
+    .order-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #eee; }
+    .order-row:last-child { border-bottom: none; }
+    .order-id { font-weight: 600; color: #0c0c0c; }
+    .order-date { font-size: 0.9rem; color: #666; }
+    .order-total { font-weight: 600; color: #ffbe33; }
+    .order-status-badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+    .order-status-badge.packing { background: #fff3cd; color: #856404; }
+    .order-status-badge.dispatching { background: #cce5ff; color: #004085; }
+    .order-status-badge.delivered { background: #d4edda; color: #155724; }
+    .order-status-badge.placed { background: #e2e3e5; color: #383d41; }
+    .btn-track { padding: 8px 18px; border-radius: 8px; background: #ffbe33; color: #0c0c0c; font-weight: 600; font-size: 0.9rem; display: inline-block; }
+    .btn-track:hover { background: #e5a80a; color: #0c0c0c; text-decoration: none; }
+    .history-empty { text-align: center; padding: 48px 24px; color: #666; }
+  </style>
+</head>
+<body class="sub_page">
+  <div class="hero_area">
+    <div class="bg-box"><img src="images/hero-bg.jpg" alt="Darshi Foods"></div>
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="index.html"><span>Darshi Foods</span></a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-label="Toggle navigation"><span class=""></span></button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mx-auto">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+              <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+              <li class="nav-item"><a class="nav-link" href="book.html">Book Table</a></li>
+              <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+            <div class="user_option">
+              <a href="profile.html" class="user_link" aria-label="Profile"><i class="fa fa-user" aria-hidden="true"></i></a>
+              <a class="cart_link" href="cart.html" aria-label="Cart"><span class="cart_count" style="display:none;">0</span>
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 456.029 456.029" style="enable-background:new 0 0 456.029 456.029;" xml:space="preserve"><g><g><path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248 c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z"/></g></g><g><g><path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48 C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064 c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4 C457.728,97.71,450.56,86.958,439.296,84.91z"/></g></g><g><g><path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296 c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z"/></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></svg></a>
+              <div class="nav_search-wrap">
+                <input type="text" id="navSearchInput" class="form-control" placeholder="Search menu..." aria-label="Search" />
+                <button class="btn my-2 my-sm-0 nav_search-btn" type="button" aria-label="Toggle search"><i class="fa fa-search"></i></button>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <section class="layout_padding">
+    <div class="container">
+      <div class="heading_container heading_center mb-4">
+        <h2>Order History</h2>
+        <p class="text-muted mt-2">Track and manage your orders</p>
+      </div>
+      <div id="historyList" class="history-card"></div>
+      <div id="historyEmpty" class="history-card history-empty" style="display:none;">
+        <p class="mb-3">You haven't placed any orders yet.</p>
+        <a href="menu.html" class="btn btn-warning">Order now</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer_section">
+    <div class="container">
+      <p>&copy; <span id="displayYear"></span> Darshi Foods. All Rights Reserved. &nbsp;|&nbsp; <a href="order-history.html" class="text-warning">My orders</a></p>
+    </div>
+  </footer>
+
+  <script src="js/jquery-3.4.1.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    (function () {
+      var y = document.getElementById('displayYear');
+      if (y) y.innerHTML = new Date().getFullYear();
+      if (typeof DarshiCart !== 'undefined') DarshiCart.updateCartCount();
+
+      var history = typeof DarshiCart !== 'undefined' ? DarshiCart.getOrderHistory() : [];
+      var listEl = document.getElementById('historyList');
+      var emptyEl = document.getElementById('historyEmpty');
+
+      function formatDate(iso) {
+        if (!iso) return '—';
+        var d = new Date(iso);
+        return d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function statusLabel(s) {
+        return (s || 'packing').replace(/^./, function (c) { return c.toUpperCase(); });
+      }
+
+      if (!history || history.length === 0) {
+        if (listEl) listEl.style.display = 'none';
+        if (emptyEl) emptyEl.style.display = 'block';
+      } else {
+        if (emptyEl) emptyEl.style.display = 'none';
+        var html = '<h4><i class="fa fa-list"></i> Your orders</h4>';
+        history.forEach(function (order) {
+          var id = order.id || ('DF' + Date.now());
+          var status = (order.status || 'packing').toLowerCase();
+          var statusClass = status;
+          if (statusClass === 'placed') statusClass = 'placed';
+          var total = order.total != null ? '₹' + Number(order.total).toFixed(0) : '—';
+          html += '<div class="order-row">';
+          html += '<div><span class="order-id">' + id + '</span><br><span class="order-date">' + formatDate(order.date) + '</span></div>';
+          html += '<div><span class="order-status-badge ' + statusClass + '">' + statusLabel(status) + '</span></div>';
+          html += '<div><span class="order-total">' + total + '</span></div>';
+          html += '<div><a href="order-status.html?order=' + encodeURIComponent(id) + '" class="btn-track">Track order</a></div>';
+          html += '</div>';
+        });
+        if (listEl) { listEl.innerHTML = html; listEl.style.display = 'block'; }
+      }
+    })();
+  </script>
+  <script src="js/custom.js"></script>
+</body>
+</html>

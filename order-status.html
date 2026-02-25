@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>Order Status - Darshi Foods</title>
+  <link rel="stylesheet" href="css/bootstrap.css" />
+  <link href="css/font-awesome.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/responsive.css" rel="stylesheet" />
+  <style>
+    .status-card { background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); padding: 28px; margin-bottom: 24px; }
+    .order-status-stepper { display: flex; justify-content: space-between; flex-wrap: wrap; margin: 24px 0; position: relative; }
+    .order-status-stepper::before { content: ''; position: absolute; top: 24px; left: 10%; right: 10%; height: 4px; background: #eee; border-radius: 2px; z-index: 0; }
+    .status-step { flex: 1; min-width: 80px; text-align: center; position: relative; z-index: 1; }
+    .status-step .step-icon { width: 48px; height: 48px; border-radius: 50%; background: #eee; color: #999; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; transition: all 0.3s; }
+    .status-step.done .step-icon { background: #ffbe33; color: #0c0c0c; }
+    .status-step.active .step-icon { background: #ffbe33; color: #0c0c0c; box-shadow: 0 0 0 4px rgba(255,190,51,0.3); }
+    .status-step .step-label { font-size: 0.85rem; color: #666; font-weight: 600; }
+    .status-step.done .step-label { color: #0c0c0c; }
+    .status-step.active .step-label { color: #ffbe33; }
+    .status-thank { font-size: 1.1rem; color: #28a745; margin-top: 16px; }
+    .btn-back { padding: 10px 24px; border-radius: 8px; background: #ffbe33; color: #0c0c0c; font-weight: 600; display: inline-block; margin-top: 20px; }
+    .btn-back:hover { background: #e5a80a; color: #0c0c0c; text-decoration: none; }
+  </style>
+</head>
+<body class="sub_page">
+  <div class="hero_area">
+    <div class="bg-box"><img src="images/hero-bg.jpg" alt="Darshi Foods"></div>
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="index.html"><span>Darshi Foods</span></a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-label="Toggle navigation"><span class=""></span></button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mx-auto">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+              <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+              <li class="nav-item"><a class="nav-link" href="book.html">Book Table</a></li>
+              <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+            <div class="user_option">
+              <a href="profile.html" class="user_link" aria-label="Profile"><i class="fa fa-user" aria-hidden="true"></i></a>
+              <a class="cart_link" href="cart.html" aria-label="Cart"><span class="cart_count" style="display:none;">0</span>
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 456.029 456.029" style="enable-background:new 0 0 456.029 456.029;" xml:space="preserve"><g><g><path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248 c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z"/></g></g><g><g><path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48 C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064 c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4 C457.728,97.71,450.56,86.958,439.296,84.91z"/></g></g><g><g><path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296 c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z"/></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></g></svg></a>
+              <div class="nav_search-wrap">
+                <input type="text" id="navSearchInput" class="form-control" placeholder="Search menu..." aria-label="Search" />
+                <button class="btn my-2 my-sm-0 nav_search-btn" type="button" aria-label="Toggle search"><i class="fa fa-search"></i></button>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <section class="layout_padding">
+    <div class="container">
+      <div class="heading_container heading_center mb-4">
+        <h2>Order Status</h2>
+        <p id="orderIdDisplay" class="text-muted mt-2"></p>
+      </div>
+      <div id="statusContent" class="status-card">
+        <p class="status-thank" id="statusThank">Thank you! Your order has been placed.</p>
+        <div class="order-status-stepper" id="orderStepper">
+          <div class="status-step done" data-step="placed">
+            <div class="step-icon"><i class="fa fa-check"></i></div>
+            <div class="step-label">Order placed</div>
+          </div>
+          <div class="status-step active" data-step="packing">
+            <div class="step-icon"><i class="fa fa-box"></i></div>
+            <div class="step-label">Packing</div>
+          </div>
+          <div class="status-step" data-step="dispatching">
+            <div class="step-icon"><i class="fa fa-truck"></i></div>
+            <div class="step-label">Dispatching</div>
+          </div>
+          <div class="status-step" data-step="delivered">
+            <div class="step-icon"><i class="fa fa-home"></i></div>
+            <div class="step-label">Delivered</div>
+          </div>
+        </div>
+        <p class="text-muted small">We will update the status as your order progresses. You can return to this page anytime to check.</p>
+        <a href="index.html" class="btn-back">Back to Home</a>
+      </div>
+      <div id="statusEmpty" class="status-card text-center py-5" style="display:none;">
+        <p class="text-muted">No order found. Place an order to see status here.</p>
+        <a href="menu.html" class="btn btn-warning">Browse menu</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer_section">
+    <div class="container">
+      <p>&copy; <span id="displayYear"></span> Darshi Foods. All Rights Reserved. &nbsp;|&nbsp; <a href="order-history.html" class="text-warning">My orders</a></p>
+    </div>
+  </footer>
+
+  <script src="js/jquery-3.4.1.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    (function () {
+      var y = document.getElementById('displayYear');
+      if (y) y.innerHTML = new Date().getFullYear();
+      if (typeof DarshiCart !== 'undefined') DarshiCart.updateCartCount();
+
+      var params = new URLSearchParams(window.location.search);
+      var orderId = params.get('order') || sessionStorage.getItem('lastOrderId');
+      var statusContent = document.getElementById('statusContent');
+      var statusEmpty = document.getElementById('statusEmpty');
+      var orderIdDisplay = document.getElementById('orderIdDisplay');
+      var stepper = document.getElementById('orderStepper');
+
+      if (orderId) {
+        orderIdDisplay.textContent = 'Order ' + orderId;
+        if (statusEmpty) statusEmpty.style.display = 'none';
+        if (statusContent) statusContent.style.display = 'block';
+        var steps = ['placed', 'packing', 'dispatching', 'delivered'];
+        var current = sessionStorage.getItem('orderStatus_' + orderId) || 'packing';
+        var idx = steps.indexOf(current);
+        if (idx < 0) idx = 1;
+        for (var i = 0; i < stepper.children.length; i++) {
+          var step = stepper.children[i];
+          step.classList.remove('done', 'active');
+          if (i < idx) step.classList.add('done');
+          else if (i === idx) step.classList.add('active');
+        }
+      } else {
+        if (statusContent) statusContent.style.display = 'none';
+        if (statusEmpty) statusEmpty.style.display = 'block';
+      }
+    })();
+  </script>
+  <script src="js/custom.js"></script>
+</body>
+</html>
