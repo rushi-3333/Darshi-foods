@@ -113,6 +113,12 @@
       document.getElementById('btnComplete').addEventListener('click', function () {
         var orderId = sessionStorage.getItem('lastOrderId') || ('DF' + Date.now().toString(36).toUpperCase());
         var cart = DarshiCart.getCart();
+        if (!cart.length) { alert('Your cart is empty.'); return; }
+        if (!document.querySelector('input[name="payMethod"]:checked')) {
+          alert('Choose a demo payment method first.');
+          return;
+        }
+        sessionStorage.removeItem('lastOrderId');
         var orderData = {
           items: cart,
           subtotal: DarshiCart.getSubtotal(),

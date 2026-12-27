@@ -13,10 +13,12 @@ function updateOpenClosedBadge() {
     var badge = document.querySelector('.opening-status-badge');
     if (!badge || typeof DARSHI_CONFIG === 'undefined') return;
     var now = new Date();
-    var h = now.getHours();
+    var h = Number(new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Kolkata', hour: '2-digit', hourCycle: 'h23'
+    }).format(now));
     var open = DARSHI_CONFIG.openHour !== undefined ? DARSHI_CONFIG.openHour : 10;
     var close = DARSHI_CONFIG.closeHour !== undefined ? DARSHI_CONFIG.closeHour : 22;
-    if (h >= open && h < close) {
+    if (open <= close ? h >= open && h < close : h >= open || h < close) {
         badge.textContent = 'Open now';
         badge.className = 'opening-status-badge open';
     } else {
@@ -51,12 +53,21 @@ function initBookingForm() {
         e.preventDefault();
         var btn = form.querySelector('button[type="submit"]');
         if (btn) btn.disabled = true;
-        var action = 'https://formspree.io/f/' + DARSHI_CONFIG.formspreeBooking;
+        var formId = DARSHI_CONFIG.formspreeBooking;
+        if (!formId || formId.startsWith('YOUR_')) {
+            if (btn) btn.disabled = false;
+            if (messageEl) {
+                messageEl.textContent = 'Demo only. No information was sent.';
+                messageEl.style.display = 'block';
+            }
+            return;
+        }
+        var action = 'https://formspree.io/f/' + formId;
         fetch(action, {
             method: 'POST',
             body: new FormData(form),
             headers: { 'Accept': 'application/json' }
-        }).then(function (r) { return r.json(); }).then(function () {
+        }).then(function (r) { if (!r.ok) throw new Error('Request failed'); return r.json(); }).then(function () {
             if (messageEl) {
                 messageEl.innerHTML = '<p class="text-success">Thanks! We\'ll confirm your booking shortly.</p>';
                 messageEl.style.display = 'block';
@@ -83,12 +94,21 @@ function initContactForm() {
         e.preventDefault();
         var btn = form.querySelector('button[type="submit"]');
         if (btn) btn.disabled = true;
-        var action = 'https://formspree.io/f/' + DARSHI_CONFIG.formspreeContact;
+        var formId = DARSHI_CONFIG.formspreeContact;
+        if (!formId || formId.startsWith('YOUR_')) {
+            if (btn) btn.disabled = false;
+            if (messageEl) {
+                messageEl.textContent = 'Demo only. No information was sent.';
+                messageEl.style.display = 'block';
+            }
+            return;
+        }
+        var action = 'https://formspree.io/f/' + formId;
         fetch(action, {
             method: 'POST',
             body: new FormData(form),
             headers: { 'Accept': 'application/json' }
-        }).then(function (r) { return r.json(); }).then(function () {
+        }).then(function (r) { if (!r.ok) throw new Error('Request failed'); return r.json(); }).then(function () {
             if (messageEl) {
                 messageEl.innerHTML = '<p class="text-success">Message sent! We\'ll get back to you soon.</p>';
                 messageEl.style.display = 'block';
@@ -114,12 +134,21 @@ function initNewsletterForm() {
         e.preventDefault();
         var btn = form.querySelector('button[type="submit"]');
         if (btn) btn.disabled = true;
-        var action = 'https://formspree.io/f/' + DARSHI_CONFIG.formspreeNewsletter;
+        var formId = DARSHI_CONFIG.formspreeNewsletter;
+        if (!formId || formId.startsWith('YOUR_')) {
+            if (btn) btn.disabled = false;
+            if (messageEl) {
+                messageEl.textContent = 'Demo only. No information was sent.';
+                messageEl.style.display = 'block';
+            }
+            return;
+        }
+        var action = 'https://formspree.io/f/' + formId;
         fetch(action, {
             method: 'POST',
             body: new FormData(form),
             headers: { 'Accept': 'application/json' }
-        }).then(function (r) { return r.json(); }).then(function () {
+        }).then(function (r) { if (!r.ok) throw new Error('Request failed'); return r.json(); }).then(function () {
             if (messageEl) {
                 messageEl.innerHTML = '<span class="text-success">Subscribed! Thank you. Taking you to Contact…</span>';
                 messageEl.style.display = 'block';
@@ -259,7 +288,7 @@ $(window).on('load', function () {
     });
 
     var gridEl = document.querySelector(".grid");
-    if (gridEl && typeof $ !== 'undefined') {
+    if (gridEl && typeof $ !== 'undefined' && $.fn.isotope) {
         window.$grid = $(".grid").isotope({
             itemSelector: ".all",
             percentPosition: false,
@@ -272,12 +301,12 @@ $(window).on('load', function () {
 
 // nice select
 $(document).ready(function() {
-    if ($('select').length) $('select').niceSelect();
+    if ($.fn.niceSelect && $('select').length) $('select').niceSelect();
 });
 
 // client section owl carousel
 $(document).ready(function() {
-    if ($(".client_owl-carousel").length) {
+    if ($.fn.owlCarousel && $(".client_owl-carousel").length) {
         $(".client_owl-carousel").owlCarousel({
             loop: true,
             margin: 0,
