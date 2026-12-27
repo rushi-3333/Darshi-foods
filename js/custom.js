@@ -44,7 +44,7 @@ function myMap() {
     }
 }
 
-// Formspree submit - Booking form
+// Request submission - Booking form
 function initBookingForm() {
     var form = document.getElementById('bookingForm');
     if (!form || typeof DARSHI_CONFIG === 'undefined') return;
@@ -53,23 +53,13 @@ function initBookingForm() {
         e.preventDefault();
         var btn = form.querySelector('button[type="submit"]');
         if (btn) btn.disabled = true;
-        var formId = DARSHI_CONFIG.formspreeBooking;
-        if (!formId || formId.startsWith('YOUR_')) {
-            if (btn) btn.disabled = false;
-            if (messageEl) {
-                messageEl.textContent = 'Demo only. No information was sent.';
-                messageEl.style.display = 'block';
-            }
-            return;
-        }
-        var action = 'https://formspree.io/f/' + formId;
-        fetch(action, {
+        fetch('/api/orders', {
             method: 'POST',
-            body: new FormData(form),
-            headers: { 'Accept': 'application/json' }
+            body: JSON.stringify({...Object.fromEntries(new FormData(form)),kind:"booking"}),
+            headers: {'Content-Type':'application/json'}
         }).then(function (r) { if (!r.ok) throw new Error('Request failed'); return r.json(); }).then(function () {
             if (messageEl) {
-                messageEl.innerHTML = '<p class="text-success">Thanks! We\'ll confirm your booking shortly.</p>';
+                messageEl.innerHTML = '<p class="text-success">Request received. Your table is pending confirmation.</p>';
                 messageEl.style.display = 'block';
             }
             form.reset();
@@ -85,7 +75,7 @@ function initBookingForm() {
     });
 }
 
-// Formspree submit - Contact form
+// Request submission - Contact form
 function initContactForm() {
     var form = document.getElementById('contactForm');
     if (!form || typeof DARSHI_CONFIG === 'undefined') return;
@@ -94,23 +84,13 @@ function initContactForm() {
         e.preventDefault();
         var btn = form.querySelector('button[type="submit"]');
         if (btn) btn.disabled = true;
-        var formId = DARSHI_CONFIG.formspreeContact;
-        if (!formId || formId.startsWith('YOUR_')) {
-            if (btn) btn.disabled = false;
-            if (messageEl) {
-                messageEl.textContent = 'Demo only. No information was sent.';
-                messageEl.style.display = 'block';
-            }
-            return;
-        }
-        var action = 'https://formspree.io/f/' + formId;
-        fetch(action, {
+        fetch('/api/orders', {
             method: 'POST',
-            body: new FormData(form),
-            headers: { 'Accept': 'application/json' }
+            body: JSON.stringify({...Object.fromEntries(new FormData(form)),kind:"contact"}),
+            headers: {'Content-Type':'application/json'}
         }).then(function (r) { if (!r.ok) throw new Error('Request failed'); return r.json(); }).then(function () {
             if (messageEl) {
-                messageEl.innerHTML = '<p class="text-success">Message sent! We\'ll get back to you soon.</p>';
+                messageEl.innerHTML = '<p class="text-success">Message saved for review.</p>';
                 messageEl.style.display = 'block';
             }
             form.reset();
@@ -125,7 +105,7 @@ function initContactForm() {
     });
 }
 
-// Formspree submit - Newsletter
+// Request submission - Newsletter
 function initNewsletterForm() {
     var form = document.getElementById('newsletterForm');
     if (!form || typeof DARSHI_CONFIG === 'undefined') return;
@@ -134,23 +114,13 @@ function initNewsletterForm() {
         e.preventDefault();
         var btn = form.querySelector('button[type="submit"]');
         if (btn) btn.disabled = true;
-        var formId = DARSHI_CONFIG.formspreeNewsletter;
-        if (!formId || formId.startsWith('YOUR_')) {
-            if (btn) btn.disabled = false;
-            if (messageEl) {
-                messageEl.textContent = 'Demo only. No information was sent.';
-                messageEl.style.display = 'block';
-            }
-            return;
-        }
-        var action = 'https://formspree.io/f/' + formId;
-        fetch(action, {
+        fetch('/api/orders', {
             method: 'POST',
-            body: new FormData(form),
-            headers: { 'Accept': 'application/json' }
+            body: JSON.stringify({...Object.fromEntries(new FormData(form)),kind:"newsletter"}),
+            headers: {'Content-Type':'application/json'}
         }).then(function (r) { if (!r.ok) throw new Error('Request failed'); return r.json(); }).then(function () {
             if (messageEl) {
-                messageEl.innerHTML = '<span class="text-success">Subscribed! Thank you. Taking you to Contact…</span>';
+                messageEl.innerHTML = '<span class="text-success">Subscription request received.</span>';
                 messageEl.style.display = 'block';
             }
             form.reset();

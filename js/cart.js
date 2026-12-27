@@ -16,6 +16,7 @@ var DarshiCart = (function () {
     }
 
     function setCart(items) {
+        sessionStorage.removeItem('order-key');
         localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
         updateCartCount();
     }

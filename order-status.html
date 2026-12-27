@@ -101,7 +101,7 @@
   <script src="js/config.js"></script>
   <script src="js/cart.js"></script>
   <script>
-    (function () {
+    (async function () {
       var y = document.getElementById('displayYear');
       if (y) y.innerHTML = new Date().getFullYear();
       if (typeof DarshiCart !== 'undefined') DarshiCart.updateCartCount();
@@ -113,12 +113,20 @@
       var orderIdDisplay = document.getElementById('orderIdDisplay');
       var stepper = document.getElementById('orderStepper');
 
-      if (orderId) {
+      const response=await fetch('/api/orders');
+      const order=response.ok?(await response.json()).find(row=>row.id===orderId):null;
+      if (order) {
         orderIdDisplay.textContent = 'Order ' + orderId;
         if (statusEmpty) statusEmpty.style.display = 'none';
         if (statusContent) statusContent.style.display = 'block';
         var steps = ['placed', 'packing', 'dispatching', 'delivered'];
-        var current = sessionStorage.getItem('orderStatus_' + orderId) || 'packing';
+        var current=order.status;
+        if(current==="cancelled"){statusContent.textContent="Request cancelled.";return}
+        if(current==="placed"){
+          const btn=document.createElement("button");btn.textContent="Cancel request";
+          btn.onclick=async()=>{const r=await fetch("/api/orders",{method:"DELETE",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:orderId})});if(r.ok)location.reload();else alert("Cannot cancel this request.")};
+          statusContent.append(btn);
+        }
         var idx = steps.indexOf(current);
         if (idx < 0) idx = 1;
         for (var i = 0; i < stepper.children.length; i++) {

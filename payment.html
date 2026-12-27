@@ -56,7 +56,7 @@
     <div class="container">
       <div class="heading_container heading_center mb-4">
         <h2>Payment</h2>
-        <p class="text-muted mt-2">Choose a payment method (dummy — for demo only)</p>
+        <p class="text-muted mt-2">Confirm the items below. No payment is collected online.</p>
       </div>
       <div class="row justify-content-center">
         <div class="col-lg-8">
@@ -65,18 +65,12 @@
           </div>
           <div class="payment-card">
             <h4 class="mb-4">Select payment method</h4>
-            <label class="payment-option d-block" id="optCard">
-              <input type="radio" name="payMethod" value="card"> <i class="fa fa-credit-card"></i> Card (Credit / Debit)
-            </label>
-            <label class="payment-option d-block" id="optUPI">
-              <input type="radio" name="payMethod" value="upi"> <i class="fa fa-mobile"></i> UPI
-            </label>
             <label class="payment-option d-block" id="optCash">
               <input type="radio" name="payMethod" value="cash"> <i class="fa fa-money"></i> Cash on delivery
             </label>
-            <p class="text-muted small mt-3">Payment is not processed. This is a demo.</p>
+            <p class="text-muted small mt-3">Your request will need confirmation.</p>
             <div class="mt-4 d-flex flex-wrap gap-2">
-              <button type="button" id="btnComplete" class="btn btn-complete">Complete order</button>
+              <button type="button" id="btnComplete" class="btn btn-complete">Submit order request</button>
               <a href="index.html" class="btn btn-skip">Skip / Pay later</a>
             </div>
           </div>
@@ -110,31 +104,21 @@
           this.querySelector('input').checked = true;
         });
       });
-      document.getElementById('btnComplete').addEventListener('click', function () {
-        var orderId = sessionStorage.getItem('lastOrderId') || ('DF' + Date.now().toString(36).toUpperCase());
-        var cart = DarshiCart.getCart();
-        if (!cart.length) { alert('Your cart is empty.'); return; }
-        if (!document.querySelector('input[name="payMethod"]:checked')) {
-          alert('Choose a demo payment method first.');
-          return;
-        }
-        sessionStorage.removeItem('lastOrderId');
-        var orderData = {
-          items: cart,
-          subtotal: DarshiCart.getSubtotal(),
-          gst: DarshiCart.getGST(),
-          total: DarshiCart.getTotal(),
-          status: 'packing',
-          date: new Date().toISOString()
-        };
-        if (typeof DarshiCart.saveOrderToHistory === 'function') {
-          DarshiCart.saveOrderToHistory(orderId, orderData);
-        }
-        DarshiCart.setCart([]);
-        if (typeof DarshiCart !== 'undefined') DarshiCart.updateCartCount();
-        sessionStorage.setItem('orderStatus_' + orderId, 'packing');
-        alert('Thank you! Your order has been placed. (This is a demo — no payment was processed.)');
-        window.location.href = 'order-history.html';
+      document.getElementById('btnComplete').addEventListener('click', async function () {
+        if (!document.querySelector('input[name="payMethod"]:checked')) return alert('Select cash on delivery.');
+        const items=DarshiCart.getCart();
+        if(!items.length)return alert('Your cart is empty.');
+        this.disabled=true;
+        try{
+          const request=sessionStorage.getItem('order-key')||crypto.randomUUID();
+          sessionStorage.setItem('order-key',request);
+          const response=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items,request})});
+          if(!response.ok)throw Error();
+          const order=await response.json();
+          sessionStorage.setItem('lastOrderId',order.id);
+          DarshiCart.setCart([]);
+          window.location.href='order-history.html';
+        }catch{this.disabled=false;alert("Could not submit. Your cart is saved.");}
       });
     })();
   </script>

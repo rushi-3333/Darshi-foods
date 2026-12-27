@@ -65,7 +65,7 @@
         <div class="order-bill-row"><span>GST (5%)</span><span id="orderGST">₹0</span></div>
         <div class="order-bill-row total"><span>Total</span><span id="orderTotal">₹0</span></div>
         <div class="text-center mt-4">
-          <a id="btnProceedPayment" href="payment.html" class="btn-payment">Proceed to Payment</a>
+          <a id="btnProceedPayment" href="payment.html" class="btn-payment">Review and submit</a>
         </div>
       </div>
       <div id="orderEmpty" class="order-card text-center py-5" style="display:none;">
@@ -94,9 +94,6 @@
       var content = document.getElementById('orderContent');
       var bill = document.getElementById('orderBill');
       var empty = document.getElementById('orderEmpty');
-      var orderId = 'DF' + Date.now().toString(36).toUpperCase();
-      sessionStorage.setItem('lastOrderId', orderId);
-      document.getElementById('orderIdDisplay').textContent = 'Order ' + orderId;
       if (cart.length === 0) {
         if (content) content.innerHTML = '';
         if (bill) bill.style.display = 'none';

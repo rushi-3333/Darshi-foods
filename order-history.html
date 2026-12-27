@@ -81,12 +81,14 @@
   <script src="js/config.js"></script>
   <script src="js/cart.js"></script>
   <script>
-    (function () {
+    (async function () {
       var y = document.getElementById('displayYear');
       if (y) y.innerHTML = new Date().getFullYear();
       if (typeof DarshiCart !== 'undefined') DarshiCart.updateCartCount();
 
-      var history = typeof DarshiCart !== 'undefined' ? DarshiCart.getOrderHistory() : [];
+      const response=await fetch('/api/orders');
+      if(!response.ok){document.getElementById('historyList').textContent='History unavailable.';return}
+      const history=await response.json();
       var listEl = document.getElementById('historyList');
       var emptyEl = document.getElementById('historyEmpty');
 
