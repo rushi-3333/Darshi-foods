@@ -178,51 +178,57 @@ function initSearch() {
         if (searchWrap.classList.contains('open')) searchInput.focus();
     });
 
-    var categories = ['burger', 'pizza', 'pasta', 'fries'];
-    var searchResultLabel = document.getElementById('searchResultLabel');
-    if (!searchResultLabel && document.querySelector('.filters-content, .food_section')) {
-        var heading = document.querySelector('.heading_container.heading_center h2, .food_section .heading_container h2');
-        if (heading && heading.parentNode) {
-            var label = document.createElement('p');
-            label.id = 'searchResultLabel';
-            label.className = 'search-result-label';
-            label.style.marginTop = '10px';
-            label.style.minHeight = '24px';
-            heading.parentNode.appendChild(label);
-        }
-    }
+    const filters = Array.from(document.querySelectorAll('.filters_menu li'));
+    const items = Array.from(document.querySelectorAll('.filters-content .all'));
+    if (!items.length) return;
+    const label = document.getElementById('searchResultLabel') || document.createElement('p');
+    if (!label.parentNode) document.querySelector('.filters_menu').before(label);
+    label.setAttribute('role', 'status');
+    const clear = document.createElement('button');
+    clear.type = 'button';
+    clear.textContent = 'Clear filters';
+    clear.className = 'btn btn-outline-dark rounded-pill mb-2';
+    label.after(clear);
+    let category = '*';
 
-    searchInput.addEventListener('input', function () {
-        var q = this.value.trim().toLowerCase();
-        var items = document.querySelectorAll('.filters-content .box, .food_section .box');
-        var labelEl = document.getElementById('searchResultLabel');
-        if (!q) {
-            items.forEach(function (box) { box.style.display = ''; });
-            if (labelEl) labelEl.textContent = '';
-            return;
-        }
-        var categoryMatch = categories.indexOf(q) >= 0;
-        var visible = 0;
-        items.forEach(function (box) {
-            var name = (box.querySelector('h5') || {}).textContent || '';
-            var desc = (box.querySelector('.detail-box p') || {}).textContent || '';
-            var boxClasses = (box.className || '').toLowerCase();
-            var nameMatch = name.toLowerCase().indexOf(q) >= 0;
-            var descMatch = desc.toLowerCase().indexOf(q) >= 0;
-            var categoryMatchBox = categoryMatch && (boxClasses.indexOf(q) >= 0);
-            var show = nameMatch || descMatch || categoryMatchBox;
-            box.style.display = show ? '' : 'none';
-            if (show) visible++;
+    function applyFilters() {
+        const query = searchInput.value.trim().toLowerCase();
+        let count = 0;
+        items.forEach(function (item) {
+            const matches = item.matches(category) && item.textContent.toLowerCase().includes(query);
+            item.style.display = matches ? '' : 'none';
+            if (matches) count++;
         });
-        if (labelEl) {
-            if (visible > 0) {
-                var catText = categoryMatch ? ' (category: ' + q + ')' : '';
-                labelEl.textContent = 'Showing ' + visible + ' result(s) for "' + q + '"' + catText;
-            } else {
-                labelEl.textContent = 'No results for "' + q + '"';
+        filters.forEach(function (filter) {
+            const active = filter.dataset.filter === category;
+            filter.classList.toggle('active', active);
+            filter.setAttribute('aria-pressed', String(active));
+        });
+        clear.hidden = !query && category === '*';
+        label.textContent = count ? count + (count === 1 ? ' dish' : ' dishes') : 'No results. Try a different dish or category.';
+    }
+    filters.forEach(function (filter) {
+        filter.tabIndex = 0;
+        filter.setAttribute('role', 'button');
+        filter.onclick = () => { category = filter.dataset.filter; applyFilters(); };
+        filter.onkeydown = event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                filter.click();
             }
-        }
+        };
     });
+    searchInput.addEventListener('input', applyFilters);
+    clear.onclick = () => {
+        category = '*';
+        searchInput.value = '';
+        const url = new URL(location.href);
+        url.searchParams.delete('q');
+        history.replaceState(null, '', url);
+        applyFilters();
+        filters[0].focus();
+    };
+    applyFilters();
 
     var params = new URLSearchParams(window.location.search);
     var q = params.get('q');
@@ -241,32 +247,6 @@ $(document).ready(function () {
     initSearch();
     initAddToCart();
     if (typeof DarshiCart !== 'undefined') DarshiCart.updateCartCount();
-});
-
-// isotope js
-$(window).on('load', function () {
-    $('.filters_menu li').click(function () {
-        $('.filters_menu li').removeClass('active');
-        $(this).addClass('active');
-
-        var data = $(this).attr('data-filter');
-        if (window.$grid) {
-            window.$grid.isotope({
-                filter: data
-            });
-        }
-    });
-
-    var gridEl = document.querySelector(".grid");
-    if (gridEl && typeof $ !== 'undefined' && $.fn.isotope) {
-        window.$grid = $(".grid").isotope({
-            itemSelector: ".all",
-            percentPosition: false,
-            masonry: {
-                columnWidth: ".all"
-            }
-        });
-    }
 });
 
 // nice select
