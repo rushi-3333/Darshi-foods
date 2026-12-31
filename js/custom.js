@@ -145,7 +145,10 @@ function initAddToCart() {
             var name = btn.getAttribute('data-item-name') || 'Item';
             var price = btn.getAttribute('data-price') || '0';
             var image = btn.getAttribute('data-image') || '';
-            DarshiCart.addItem(name, price, 1, image);
+            if (DarshiCart.addItem(name, price, 1, image) === false) {
+                showToast('Limit of 999 per item.');
+                return;
+            }
             showToast(name + ' added to cart');
         });
     });

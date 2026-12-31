@@ -94,7 +94,7 @@
       if (y) y.innerHTML = new Date().getFullYear();
       if (typeof DarshiCart !== 'undefined') {
         DarshiCart.updateCartCount();
-        var total = DarshiCart.getTotal().toFixed(0);
+        var total = DarshiCart.getTotal().toFixed(2);
         document.getElementById('paymentTotal').textContent = '₹' + total;
       }
       document.querySelectorAll('.payment-option').forEach(function (el) {

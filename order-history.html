@@ -113,7 +113,7 @@
           var status = (order.status || 'packing').toLowerCase();
           var statusClass = status;
           if (statusClass === 'placed') statusClass = 'placed';
-          var total = order.total != null ? '₹' + Number(order.total).toFixed(0) : '—';
+          var total = order.total != null ? '₹' + Number(order.total).toFixed(2) : '—';
           html += '<div class="order-row">';
           html += '<div><span class="order-id">' + id + '</span><br><span class="order-date">' + formatDate(order.date) + '</span></div>';
           html += '<div><span class="order-status-badge ' + statusClass + '">' + statusLabel(status) + '</span></div>';

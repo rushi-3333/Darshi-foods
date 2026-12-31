@@ -95,22 +95,22 @@
         }
         var html = '<div class="bill-card"><h5 class="mb-3">Selected items</h5>';
         cart.forEach(function (item) {
-          var lineTotal = (item.price * item.quantity).toFixed(0);
+          var lineTotal = (item.price * item.quantity).toFixed(2);
           var img = (item.image) ? '<img src="' + item.image + '" alt="" class="cart-item-img">' : '';
           html += '<div class="cart-item-row d-flex justify-content-between flex-wrap align-items-center" data-id="' + item.id + '">';
           html += '<div class="d-flex align-items-center">' + img + '<div><strong>' + item.name + '</strong> &times; ' + item.quantity + ' &nbsp; <span class="qty-wrap">';
           html += '<button type="button" class="qty-minus" aria-label="Decrease">−</button>';
           html += '<span class="qty-value">' + item.quantity + '</span>';
-          html += '<button type="button" class="qty-plus" aria-label="Increase">+</button></span></div></div>';
+          html += '<button type="button" class="qty-plus" aria-label="Increase"' + (item.quantity >= 999 ? ' disabled' : '') + '>+</button></span></div></div>';
           html += '<div>₹' + lineTotal + ' <button type="button" class="btn btn-sm btn-link text-danger remove-item" data-id="' + item.id + '">Remove</button></div>';
           html += '</div>';
         });
         html += '</div>';
         content.innerHTML = html;
         if (bill) bill.style.display = 'block';
-        document.getElementById('billSubtotal').textContent = '₹' + DarshiCart.getSubtotal().toFixed(0);
-        document.getElementById('billGST').textContent = '₹' + DarshiCart.getGST().toFixed(0);
-        document.getElementById('billTotal').textContent = '₹' + DarshiCart.getTotal().toFixed(0);
+        document.getElementById('billSubtotal').textContent = '₹' + DarshiCart.getSubtotal().toFixed(2);
+        document.getElementById('billGST').textContent = '₹' + DarshiCart.getGST().toFixed(2);
+        document.getElementById('billTotal').textContent = '₹' + DarshiCart.getTotal().toFixed(2);
         document.getElementById('gstRate').textContent = DarshiCart.getGSTRate();
         var btn = document.getElementById('btnPlaceOrder');
         btn.href = 'order.html';

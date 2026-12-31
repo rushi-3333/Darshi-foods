@@ -22,12 +22,14 @@ var DarshiCart = (function () {
     }
 
     function addItem(name, price, quantity, image) {
-        quantity = quantity || 1;
+        if (quantity === undefined) quantity = 1;
+        if (!Number.isInteger(quantity) || quantity < 1 || quantity > 999) return false;
         price = parseFloat(price) || 0;
         var id = (name + '_' + price).replace(/\s+/g, '-');
         var cart = getCart();
         var found = cart.find(function (item) { return item.id === id; });
         if (found) {
+            if (found.quantity + quantity > 999) return false;
             found.quantity += quantity;
         } else {
             cart.push({ id: id, name: name, price: price, quantity: quantity, image: image || '' });
@@ -43,6 +45,7 @@ var DarshiCart = (function () {
     }
 
     function updateQuantity(id, quantity) {
+        if (!Number.isInteger(quantity) || quantity > 999) return false;
         if (quantity < 1) return removeItem(id);
         var cart = getCart();
         var item = cart.find(function (i) { return i.id === id; });
